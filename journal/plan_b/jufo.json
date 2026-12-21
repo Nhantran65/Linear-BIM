@@ -1,0 +1,83 @@
+{
+  "source": "https://jufo-rest.csc.fi/v1.1/massa.json.zip",
+  "archive_date": [
+    2026,
+    12,
+    20
+  ],
+  "sha256": "f596478c4e2de10bb7ba5f46cd44759f201a80fffedb5d149e8f707283dc5ace",
+  "channels": [
+    {
+      "Jufo_ID": "53610",
+      "Name": "Clinical neurophysiology",
+      "ISSNL": "1388-2457",
+      "Active": "Active",
+      "Level": "3",
+      "newLevel": "",
+      "Jufo_history": "2012:2;2013:2;2014:2;2015:1;2016:1;2017:1;2018:1;2019:2;2020:2;2021:2;2022:2;2023:3;2024:3;2025:3;2026:3;"
+    },
+    {
+      "Jufo_ID": "61154",
+      "Name": "Journal of neuroscience",
+      "ISSNL": "0270-6474",
+      "Active": "Active",
+      "Level": "3",
+      "newLevel": "",
+      "Jufo_history": "2012:3;2013:3;2014:3;2015:3;2016:3;2017:3;2018:3;2019:3;2020:3;2021:3;2022:3;2023:3;2024:3;2025:3;2026:3;"
+    },
+    {
+      "Jufo_ID": "67178",
+      "Name": "Sleep",
+      "ISSNL": "0161-8105",
+      "Active": "Active",
+      "Level": "2",
+      "newLevel": "",
+      "Jufo_history": "2012:2;2013:2;2014:2;2015:2;2016:2;2017:2;2018:2;2019:2;2020:2;2021:2;2022:2;2023:2;2024:2;2025:2;2026:2;"
+    },
+    {
+      "Jufo_ID": "57521",
+      "Name": "IEEE transactions on biomedical engineering",
+      "ISSNL": "0018-9294",
+      "Active": "Active",
+      "Level": "2",
+      "newLevel": "",
+      "Jufo_history": "2012:2;2013:2;2014:2;2015:1;2016:1;2017:1;2018:1;2019:2;2020:2;2021:2;2022:2;2023:2;2024:2;2025:2;2026:2;"
+    },
+    {
+      "Jufo_ID": "80153",
+      "Name": "IEEE journal of biomedical and health informatics",
+      "ISSNL": "2168-2194",
+      "Active": "Active",
+      "Level": "2",
+      "newLevel": "",
+      "Jufo_history": "2012:;2013:;2014:;2015:2;2016:2;2017:2;2018:2;2019:2;2020:2;2021:2;2022:2;2023:2;2024:2;2025:2;2026:2;"
+    },
+    {
+      "Jufo_ID": "61638",
+      "Name": "Journal of sleep research",
+      "ISSNL": "0962-1105",
+      "Active": "Active",
+      "Level": "1",
+      "newLevel": "",
+      "Jufo_history": "2012:2;2013:2;2014:2;2015:1;2016:1;2017:1;2018:1;2019:1;2020:1;2021:1;2022:1;2023:1;2024:1;2025:1;2026:1;"
+    },
+    {
+      "Jufo_ID": "59924",
+      "Name": "Journal of clinical sleep medicine",
+      "ISSNL": "1550-9389",
+      "Active": "Active",
+      "Level": "1",
+      "newLevel": "",
+      "Jufo_history": "2012:1;2013:1;2014:1;2015:1;2016:1;2017:1;2018:1;2019:1;2020:1;2021:1;2022:1;2023:1;2024:1;2025:1;2026:1;"
+    },
+    {
+      "Jufo_ID": "67181",
+      "Name": "Sleep medicine",
+      "ISSNL": "1389-9457",
+      "Active": "Active",
+      "Level": "1",
+      "newLevel": "",
+      "Jufo_history": "2012:2;2013:2;2014:2;2015:1;2016:1;2017:1;2018:1;2019:1;2020:1;2021:1;2022:1;2023:1;2024:1;2025:1;2026:1;"
+    }
+  ]
+}
