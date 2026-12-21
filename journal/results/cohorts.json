@@ -1,0 +1,137 @@
+{
+  "basic_info": {
+    "topic": "Independent PSG cohort strategy for a Linear-BIM neuroscience journal extension",
+    "findings": "The strongest multi-scorer replication target is the Dreem Open Dataset. DOD-H contains 25 healthy adults and DOD-O contains 55 people with obstructive sleep apnea. Both were independently scored by five experienced sleep technologists from three sleep centers. The primary paper states that the released framework includes the individual scorer scores and PSG data, and reports a five-scorer consensus. The official repository notes that the Zenodo release has 56 DOD-O H5 records, but one record has no consensus annotation and should be excluded to reproduce the original 55-patient cohort. The primary paper reports stage-specific disagreement, with N1 and N3 substantially less reliable than Wake, N2 and REM. This makes DOD-H/O unusually appropriate for testing whether Linear-BIM uses temporal evidence to resolve genuine ambiguity or merely tracks a single scorer's transition convention.\n\nMASS is a useful second external cohort. The official CÉAMS page reports 200 complete laboratory PSG nights in 97 men and 103 women aged 18–76, divided into SS1–SS5. It is heterogeneous across subsets, so the exact subset must be named. The Dreem paper used MASS SS3 as an external test set of 62 healthy nights with 20 scalp EEG, two EOG, three EMG and one ECG, but described the labels as one expert scorer, so MASS is a replication of physiology and acquisition diversity rather than a multi-scorer replication unless additional annotations are obtained.\n\nLarge clinical cohorts are available through NSRR but require a data request and use agreement. SHHS has 5,793 Visit-1 raw PSG subjects and 2,651 Visit-2 subjects on the NSRR polysomnography page. The NSRR review lists 5,804 SHHS participants and 8,444 PSG records in its March 2024 table, so the exact analysis denominator depends on the release and QC filters. MrOS has 2,911 participants aged 65–89 and 3,933 PSG records in the NSRR review. MESA has 2,237 Sleep Exam participants in the NSRR overview. These datasets include central EEG, EOG and chin EMG plus respiratory and cardiovascular signals, but public documentation does not establish that multiple independent sleep-stage scorings are available for every record. They are better for a clinical external-generalization analysis than for a scorer-disagreement mechanism claim.\n\nSleep-EDF Expanded is open on PhysioNet and contains 197 whole-night PSG recordings with EEG, EOG, chin EMG and event markers. Its hypnograms were manually scored by trained technicians under Rechtschaffen–Kales. The dataset is close to the current Sleep-EDF experiments and should not be presented as an independent cohort if those recordings or the same cassette study are already used in the manuscript.",
+    "sources": [
+      {
+        "title": "Dreem Open Datasets: Multi-Scored Sleep Datasets to compare Human and Automated sleep staging",
+        "year": 2020,
+        "url": "https://arxiv.org/abs/1911.03221",
+        "verified_claim": "DOD-H has 25 healthy volunteers, DOD-O has 55 OSA patients, and both are scored by five technologists from three sleep centers. The paper describes the five-scorer consensus, stage-specific variability and direct transfer experiments.",
+        "limitation": "The paper is a dataset and benchmark paper, so a new Linear-BIM article must make its question and analysis distinct from the published SimpleSleepNet benchmark."
+      },
+      {
+        "title": "Dreem Learning Open official repository",
+        "year": 2020,
+        "url": "https://github.com/Dreem-Organization/dreem-learning-open",
+        "verified_claim": "DOD-H and DOD-O are linked to Zenodo. The repository warns that the release has 56 DOD-O files, while the original cohort has 55 because one file has no consensus annotation.",
+        "limitation": "Repository metadata is not a substitute for the original ethics, signal montage and scorer documentation."
+      },
+      {
+        "title": "Montreal Archive of Sleep Studies (MASS) official CÉAMS page",
+        "year": 2014,
+        "url": "https://ceams-carsm.ca/en/MASS/",
+        "verified_claim": "The first MASS cohort has 200 complete nights from 97 men and 103 women aged 18–76 and is divided into five subsets. The page recommends reporting the exact subset because between-subset heterogeneity is intentional.",
+        "limitation": "The official page describes subset-specific annotations and access requirements but does not guarantee independent multi-scorer labels for every night."
+      },
+      {
+        "title": "MASS original dataset paper",
+        "year": 2014,
+        "url": "https://onlinelibrary.wiley.com/doi/10.1111/jsr.12169",
+        "verified_claim": "MASS pooled 200 whole-night recordings from eight protocols and three hospital laboratories, with access requiring institutional affiliation and local ethical approval.",
+        "limitation": "The paper does not make MASS a multi-scorer dataset by itself."
+      },
+      {
+        "title": "Sleep Heart Health Study polysomnography, National Sleep Research Resource",
+        "year": 2024,
+        "url": "https://sleepdata.org/datasets/shhs/",
+        "verified_claim": "The NSRR page hosts overnight PSG from SHHS Visit 1 and Visit 2. The NSRR polysomnography documentation reports 5,793 Visit-1 raw PSG subjects and 2,651 Visit-2 subjects.",
+        "limitation": "Data access requires an account and dataset-specific approval. The exact count and stage-annotation structure need to be frozen after downloading a specific release."
+      },
+      {
+        "title": "The National Sleep Research Resource: making sleep data findable, accessible, interoperable and reusable",
+        "year": 2024,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11236948/",
+        "verified_claim": "The NSRR table lists SHHS, MrOS, MESA and other cohorts with participant, PSG and variable counts. It lists 2,911 MrOS participants and 3,933 PSG records, and explains that access is controlled.",
+        "limitation": "The table is a repository overview and not a scorer-level annotation specification."
+      },
+      {
+        "title": "Sleep-EDF Database Expanded, PhysioNet",
+        "year": 2013,
+        "url": "https://www.physionet.org/content/sleep-edfx/1.0.0/",
+        "verified_claim": "The open database contains 197 whole-night PSG recordings with EEG, EOG, chin EMG and event markers. Hypnograms were manually scored by trained technicians under Rechtschaffen and Kales.",
+        "limitation": "This is close to the current Sleep-EDF evaluation and generally has one reference hypnogram, so it cannot serve as a clean independent replication of scorer-aware conclusions."
+      },
+      {
+        "title": "Dreem Learning Evaluation",
+        "year": "repository snapshot",
+        "url": "https://github.com/Dreem-Organization/dreem-learning-evaluation/tree/1e4c142d84634b60898845243b01b81d7eb4acec/scorers",
+        "verified_claim": "Five valid votes were found at 24896 DOD-H and 53115 DOD-O epoch positions.",
+        "limitation": "Label inventory only. Signal alignment still requires validation."
+      }
+    ],
+    "novelty": "A journal extension should make the multi-scorer question central rather than add another single-score accuracy table. The distinct claim can be: temporal evidence decomposed by Linear-BIM predicts when a stage transition is stable across five human scorers, when scorers disagree, and when the model's correction moves toward the scorer consensus. This is different from the conference work, which evaluated a single reference hypnogram and reported source contributions, and different from the Dreem dataset paper, which benchmarked models against a consensus and studied context length. A pre-specified scorer-aware analysis can test whether past and future source terms increase consensus alignment while decreasing disagreement-weighted confidence. The strongest external validation would be DOD-H/O, followed by MASS SS3 or a requested NSRR cohort for clinical transportability.",
+    "plan": [
+      {
+        "priority": 1,
+        "cohort": "DOD-H and DOD-O",
+        "analysis": "Reproduce Linear-BIM with a frozen epoch backbone and evaluate three targets per epoch: each scorer separately, leave-one-scorer-out consensus, and soft scorer distribution. Use subject-disjoint splits. Report pooled and subject-level ACC, macro-F1, N1/N3 F1, Cohen's kappa, soft cross-entropy, Brier score and calibration. Define a transition-local window of -2 to +2 epochs. Fit no parameter on the test scorers.",
+        "controls": "Current-only residual head, learned-pole BIM, fixed-pole BIM, past-only BIM, future-only BIM, a bidirectional GRU with matched trainable parameters, and a label-order or epoch-shuffle null. Compare to the published consensus baseline only as a contextual benchmark.",
+        "falsification": "The mechanistic claim fails if context contribution does not predict improvement against held-out scorer consensus, if the effect disappears under scorer-held-out evaluation, or if a time-shuffled neighboring sequence produces the same gain. Report this as a negative result rather than selecting a favorable subset.",
+        "feasibility": "High. The official repository and Zenodo release provide signals and scorer information. Exclude the unannotated 56th DOD-O file. Verify sampling rate, channel names and all epoch counts from the downloaded manifest before coding."
+      },
+      {
+        "priority": 2,
+        "cohort": "MASS SS3",
+        "analysis": "Use the 62-night SS3 external cohort as an acquisition and laboratory replication. Keep the parent trained only on the existing source cohort, transfer the frozen embedding interface if channel mapping is defensible, or retrain the parent and report this as a separate domain. Analyze temporal corrections by transition, stage and sleep-lab subset.",
+        "controls": "Channel-removal controls, signal resampling controls, epoch-boundary jitter, within-night block bootstrap and a source-domain-only baseline. Do not pool MASS SS3 with Sleep-EDF for a single p-value.",
+        "falsification": "A domain-general claim fails if the direction of temporal gains changes across the five MASS subsets or if channel remapping determines the result. Treat SS3 as supportive only unless the exact acquisition and labels are recovered.",
+        "feasibility": "Moderate. Signals and labels require an ethics-approved project request. The 62-night count is from the Dreem paper's SS3 experiment and must be checked against the current MASS release."
+      },
+      {
+        "priority": 3,
+        "cohort": "SHHS or MESA",
+        "analysis": "After NSRR approval, evaluate locked checkpoints on an external clinical cohort. Measure performance stratified by age, sex, AHI or respiratory burden, and recording quality. Use a pre-registered subject-level bootstrap and site or study-wave holdout if available.",
+        "controls": "Calibration transfer, channel subset matching, resampling and montage harmonization, plus an external-only analysis with no checkpoint selection on test subjects.",
+        "falsification": "A neuroscience or clinical transportability claim fails if performance or source attribution depends on a single age group, site, or montage. No result should be reported until an exact release and annotation manifest are frozen.",
+        "feasibility": "Low to moderate for a near-term paper because NSRR access and large-file processing can take time. The cohorts are valuable for a follow-up paper or a planned validation section."
+      }
+    ],
+    "figures": [
+      {
+        "figure": "Figure 1: Multi-scorer temporal evidence map",
+        "content": "Five scorer hypnograms on the same 30-second sequence, the leave-one-scorer-out consensus, Linear-BIM parent and final predictions, and the eight additive residual sources. Color epochs by scorer entropy and show transition-local windows.",
+        "journal_value": "Links the model decomposition to a measurable annotation uncertainty rather than a single selected label."
+      },
+      {
+        "figure": "Figure 2: Context support versus scorer agreement",
+        "content": "For each epoch, plot positive context-margin share against scorer entropy or consensus probability, with separate curves for corrections, harms, N1 transitions and stable epochs. Add subject-clustered intervals and a pre-specified nonlinear trend.",
+        "journal_value": "Tests a falsifiable neuroscience-facing hypothesis: context is most useful where human scoring is ambiguous."
+      },
+      {
+        "figure": "Figure 3: Direction and horizon decomposition",
+        "content": "Compare past, future and bidirectional source contributions in a transition-aligned event study from -5 to +5 epochs. Include observed transitions, scorer-consensus transitions and shuffled-neighbor nulls.",
+        "journal_value": "Separates genuine temporal anticipation from generic smoothing and reveals whether future evidence drives non-causal offline gains."
+      },
+      {
+        "figure": "Figure 4: External-cohort transportability",
+        "content": "A cohort-by-stage forest plot of subject-level changes in ACC, N1/N3 F1, calibration error and soft consensus cross-entropy. Facet by healthy versus OSA and by source/target montage.",
+        "journal_value": "Makes replication and failure visible and discourages one-dataset ranking."
+      },
+      {
+        "table": "Table 1: Cohort and annotation audit",
+        "content": "Subjects, nights, channels, epoch length, stage standard, scorer count, consensus availability, access route, missingness and exact version hash for DOD-H, DOD-O, MASS SS3 and any NSRR cohort."
+      },
+      {
+        "table": "Table 2: Scorer-aware outcome matrix",
+        "content": "Parent and BIM results against each scorer, leave-one-scorer-out consensus and soft scorer distribution, with subject bootstrap intervals and no test-time selection."
+      }
+    ],
+    "caveats": [
+      "DOD-H/O are small at the subject level, so scorer-aware effects need subject-cluster bootstrap and should not be interpreted as population prevalence estimates.",
+      "The DOD paper already studied temporal context length and direct transfer. A journal paper must add the exact residual attribution, scorer-held-out targets, calibration and transition event study to avoid a superficial extension.",
+      "MASS is heterogeneous by design and the exact scorer structure differs by subset. Confirm whether multiple scorer labels exist before calling it multi-scorer.",
+      "SHHS, MESA and MrOS are access-controlled and their repository counts differ across documentation snapshots. Freeze a downloaded release, manifest and QC denominator.",
+      "Sleep-EDF is not an independent cohort for this manuscript because it is already part of Linear-BIM. Reusing it is appropriate for sensitivity analysis only.",
+      "The current Linear-BIM analysis is offline and bidirectional. A future source can improve accuracy by using unavailable samples. A clinical online claim requires a past-only model and a separate causal evaluation.",
+      "[uncertain] The exact DOD epoch count, sampling-rate harmonization details and per-scorer missing-epoch pattern must be extracted from the Zenodo files before final power calculations.",
+      "[uncertain] The current public MASS annotations may not expose independent scorer labels for every subset. Do not assume multi-scorer labels from the existence of multiple annotation files.",
+      "[uncertain] MASS multi-scorer availability is subset-dependent and not established by the official cohort landing page alone.",
+      "[uncertain] NSRR subject and PSG totals vary by documentation snapshot and must be fixed to a downloaded release.",
+      "[uncertain] The current version and access terms of some Zenodo and NSRR files may change."
+    ]
+  },
+  "uncertain": [
+    "caveats"
+  ]
+}

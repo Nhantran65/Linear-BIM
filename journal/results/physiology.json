@@ -1,0 +1,210 @@
+{
+  "basic_info": {
+    "topic": "Physiological validation of Linear-BIM for sleep-stage transitions. Linear-BIM is a bidirectional residual head attached to a frozen multimodal sleep-stage backbone. Its current implementation proves an exact algebraic decomposition of the residual into local, past, future and bias terms, but this decomposition is not evidence that the model uses physiological mechanisms. The journal extension should test whether the terms covary with established EEG, EOG and EMG microstructure around transitions, while preserving subject-independent evaluation.",
+    "findings": [
+      {
+        "claim": "Sleep onset is a continuous process rather than an instantaneous label switch. A high-density EEG study found distinct temporal courses for slow-wave number and amplitude and a progression from sparse, fast spindles to more numerous, slower and more spatially distributed spindles.",
+        "source": "Siclari et al., 2014, Sleep",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4173919/",
+        "implication": "Linear-BIM history terms should be analyzed in an event-centered window around W-to-N1 and N1-to-N2 transitions, rather than only by 30-second stage labels."
+      },
+      {
+        "claim": "A multitaper analysis shows a continuous NREM spectral motif: alpha decreases at sleep onset, delta and theta rise, sigma appears around N2, and the motif reverses during lightening or repeats after arousal. Standard 30-second scoring discards much of this continuum.",
+        "source": "Prerau et al., 2017, Sleep Neurophysiological Dynamics Through the Lens of Multitaper Spectral Analysis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5343535/",
+        "implication": "The extension can test whether the BIM correction margin tracks continuous spectral depth and whether future-history contributions are largest during the rising or falling portions of this motif."
+      },
+      {
+        "claim": "Spindles are brief, heterogeneous events with frequency, amplitude, topography and developmental variation. In 11,630 individuals, spindle dynamics depended on age, frequency and sleep-cycle position, and severe sleep apnea was associated with lower spindle density after covariate adjustment.",
+        "source": "Purcell et al., 2017, Nature Communications",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5490197/",
+        "implication": "A physiological analysis must report spindle density and amplitude separately, adjust for age, sex, apnea severity and cycle position where available, and avoid treating a single sigma-band power value as a spindle mechanism."
+      },
+      {
+        "claim": "Slow oscillations and spindles have a reproducible temporal relationship, but the direction and topography depend on the event definition and recording modality. Human scalp and intracranial recordings found that theta bursts preceded downstates and both slow and fast spindles followed downstates.",
+        "source": "Mak-McCully et al., 2019, Journal of Neuroscience",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6234298/",
+        "implication": "A proposed coupling analysis should use event timing and phase, not only epoch-average band power, and should explicitly label scalp-only conclusions as correlational."
+      },
+      {
+        "claim": "Sleep staging guidance itself has substantial ambiguity around N1, N2-to-REM transitions, K-complexes and spindle definitions. The AASM inter-scorer reliability report recommends more objective waveform criteria and frequency-based slow-wave analyses.",
+        "source": "Danker-Hopfe et al., 2013, AASM Inter-scorer Reliability Program",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3525994/",
+        "implication": "The journal study should treat scorer disagreement as a physiological uncertainty outcome. It should not silently call one scorer's 30-second label ground truth."
+      },
+      {
+        "claim": "Recurrence-based continuous EEG markers can quantify sleep depth and phasic events, including arousals, spindles and K-complexes, at sub-epoch timescales.",
+        "source": "Carrubba et al., 2012, Journal of Neuroscience Methods",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22565134/",
+        "implication": "A recurrence or continuous-depth score can serve as an external outcome for BIM contributions, reducing dependence on the same discrete stage labels used to train the head."
+      },
+      {
+        "claim": "NREM oscillations exhibit regional variability and individual fingerprints. A 58-channel study of 24 volunteers found substantial channel and subject differences in slow and fast sigma activity.",
+        "source": "Helfrich et al., 2018, Large-scale structure and individual fingerprints of locally coupled sleep oscillations",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6289240/",
+        "implication": "A seven-channel or four-channel replication cannot claim a whole-brain mechanism. Report channel-specific analyses and test whether the learned history terms generalize across available derivations."
+      },
+      {
+        "claim": "Slow-wave/spindle coupling has also been studied with human MEG/EEG, showing phase-locking patterns that differ between slow and fast spindle ranges.",
+        "source": "Klinzing et al., 2016, NeuroImage",
+        "url": "https://www.sciencedirect.com/science/article/pii/S1053811916300714",
+        "implication": "The manuscript can use phase-locking as a secondary convergent marker, but should not infer thalamocortical coupling from scalp Linear-BIM alone."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Two Distinct Synchronization Processes in the Transition to Sleep: A High-Density Electroencephalographic Study",
+        "year": 2014,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4173919/",
+        "verified_claim": "Slow-wave number/amplitude and spindle distributions follow dissociated courses during falling asleep.",
+        "limitation": "Six healthy participants and high-density EEG, so it does not validate a seven-channel clinical model."
+      },
+      {
+        "title": "Sleep Neurophysiological Dynamics Through the Lens of Multitaper Spectral Analysis",
+        "year": 2017,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5343535/",
+        "verified_claim": "Spectrograms expose continuous alpha, delta, theta and sigma dynamics, repeated motifs after arousals and fragmentation during respiratory events.",
+        "limitation": "The article is a physiological/signal-analysis framework and does not test Linear-BIM or causal mechanisms."
+      },
+      {
+        "title": "Characterizing sleep spindles in 11,630 individuals from the National Sleep Research Resource",
+        "year": 2017,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5490197/",
+        "verified_claim": "Large-scale spindle density, frequency, age, cycle and apnea associations with wavelet detection.",
+        "limitation": "Spindle detectability depends on signal quality and thresholds, and much of the analysis uses central channels and N2 epochs."
+      },
+      {
+        "title": "Theta Bursts Precede, and Spindles Follow, Cortical and Thalamic Downstates in Human NREM Sleep",
+        "year": 2018,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6234298/",
+        "verified_claim": "Theta bursts preceded downstates and slow/fast spindles followed downstates in intracranial and scalp recordings.",
+        "limitation": "The intracranial cohort consisted of epilepsy patients and the healthy scalp cohort was small."
+      },
+      {
+        "title": "The American Academy of Sleep Medicine Inter-scorer Reliability Program: Sleep Stage Scoring",
+        "year": 2013,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3525994/",
+        "verified_claim": "Scoring reliability is imperfect and specific waveform rules are ambiguous.",
+        "limitation": "It evaluates scoring reliability, not a mechanistic biomarker or model explanation."
+      },
+      {
+        "title": "Continuous EEG-based dynamic markers for sleep depth and phasic events",
+        "year": 2012,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22565134/",
+        "verified_claim": "Recurrence analysis provides continuous depth and phasic-event markers.",
+        "limitation": "It is not a contemporary large-scale external validation and the marker's clinical portability needs separate testing."
+      },
+      {
+        "title": "Large-scale structure and individual fingerprints of locally coupled sleep oscillations",
+        "year": 2018,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6289240/",
+        "verified_claim": "Slow/fast sigma and slow oscillation dynamics vary regionally and between individuals.",
+        "limitation": "High-density research recordings are richer than the current Linear-BIM input channels."
+      },
+      {
+        "title": "Spindle activity phase-locked to sleep slow oscillations",
+        "year": 2016,
+        "url": "https://www.sciencedirect.com/science/article/pii/S1053811916300714",
+        "verified_claim": "Slow and fast spindle activity show distinct phase-locking to slow-oscillation phases.",
+        "limitation": "The study does not show that a sleep-staging history head identifies the same phase relationship."
+      }
+    ],
+    "novelty": {
+      "existing_work": [
+        "Temporal sleep staging, HMMs and recurrent models already exploit transition regularities.",
+        "Spectral and event-based studies already characterize sleep as a continuous process with slow waves, spindles, arousals and regional variation.",
+        "Exact Linear-BIM source decomposition is a model-accounting contribution, not by itself a neuroscience contribution."
+      ],
+      "journal_level_angle": "A credible neuroscience extension should test a preregistered physiological hypothesis: after controlling for stage, subject, cycle position and arousal burden, the signed past/future BIM margin components should be predicted by event-centered spectral and waveform features in the direction implied by known NREM transition physiology. The paper should include a null result pathway and compare the physiological model against stage-transition labels alone.",
+      "overlap_control": "Keep the conference paper's architecture, pooled performance tables and single illustrative attribution example as background. Make the journal's primary unit event-centered physiology, external outcomes, uncertainty and causal-style perturbation. Avoid reusing the conference abstract, result ordering and figure layouts. A 30% textual similarity target cannot be guaranteed without running the target journal's similarity checker, but the proposed scientific question and primary figures are distinct."
+    },
+    "plan": {
+      "recommended_primary_study": {
+        "name": "Physiology-linked temporal correction analysis",
+        "hypothesis": "BIM's true-past and true-future margin contributions around transitions covary with known oscillatory event trajectories beyond what is explained by the observed stage labels and generic temporal persistence.",
+        "data": "Start with the existing raw or cached Sleep-EDF and ISRUC-S1 recordings, preserving recording/subject splits. Add an external raw-PSG cohort with spindle/arousal or respiratory-event annotations if access is available. The external dataset and exact sample size must be verified before claiming replication.",
+        "features": [
+          "Relative band power and multitaper spectral slope in delta/slow oscillation (0.2-1 and 1-4 Hz), theta (4-8 Hz), alpha (8-12 Hz) and sigma (11-16 Hz), computed from the raw epoch and a ±2-epoch context window.",
+          "Slow-wave density, amplitude, duration, slope and negative-to-positive transition time using a preregistered detector.",
+          "Spindle count, density, duration, peak frequency, amplitude and slow/fast spindle subtype. Keep density and amplitude as separate predictors.",
+          "Slow-oscillation/spindle phase coupling, with a minimum event count and surrogate phase-shuffle test.",
+          "Arousal proxies from alpha re-emergence, broadband transient power, EMG bursts and EOG activity. Respiratory arousals should be included when respiratory channels or event annotations exist.",
+          "Continuous EEG depth or recurrence markers as a label-independent secondary outcome."
+        ],
+        "model": "For each epoch, regress signed BIM source margins and absolute source shares on the physiological features using a hierarchical mixed-effects model with subject and recording random intercepts, transition type and direction as fixed effects, and cycle position, age, sex, apnea burden and scorer agreement as covariates where available. Use nested subject-level cross-validation. Report standardized coefficients, partial R2, calibration and out-of-subject prediction.",
+        "critical_controls": [
+          "Stage-label-only model and a transition-history-only model. Physiology must improve held-out prediction over both.",
+          "Within-recording temporal permutation that preserves each stage's marginal spectrum and event counts but destroys order.",
+          "Phase-randomized or block-shuffled neighbors that preserve amplitude spectra, allowing a test of whether phase/order matters.",
+          "Same-stage neighbor matching and transition-type matching to prevent the model from merely detecting class imbalance.",
+          "Past-only and future-only heads trained from scratch, plus a bidirectional head with future samples unavailable at inference. A post-hoc future mask is insufficient.",
+          "Boundary and short-record controls, padding audits and a no-context current-only head.",
+          "Scorer-disagreement stratification and soft-label training/evaluation where a second scorer is available."
+        ],
+        "rejection_criteria": [
+          "Reject a physiology claim if event features do not predict source margins out of subject, even if the stage classifier improves.",
+          "Reject directional claims if past and future signs reverse across datasets or disappear under stage-matched nulls.",
+          "Reject coupling claims if phase-locking is not above phase-shuffled surrogates after multiple-comparison correction.",
+          "Do not interpret a correlation between model contribution and an EEG feature as evidence that the feature caused the decision."
+        ],
+        "statistics": "Pre-register one primary endpoint, for example subject-level out-of-sample partial R2 of physiological features for the six history margin components. Use cluster- or subject-level bootstrap confidence intervals, report all transition classes, correct secondary feature tests with FDR or a hierarchical testing plan, and include effect sizes rather than only p-values."
+      },
+      "minimum_feasible_run": [
+        "Run automated artifact checks and feature extraction on the existing cached channels first.",
+        "Create event-centered plots for W-to-N1, N1-to-N2, N2-to-N3, N2-to-REM, NREM-to-W and arousal-recovery transitions.",
+        "Train current-only, past-only, future-only, bidirectional and phase-shuffled controls on the same subject folds.",
+        "Fit the physiology-to-contribution mixed model and hold out subjects. Only proceed to an external cohort if the signal survives these null controls."
+      ]
+    },
+    "figures": [
+      {
+        "figure": "Figure 1: Event-centered physiological trajectory",
+        "content": "Rows for each transition type. Plot delta/slow-oscillation, theta, alpha, sigma, spindle density, slow-wave slope, EMG/EOG arousal and BIM local/past/future signed margins over -5 to +5 epochs. Show subject-cluster bootstrap bands and the label transition at zero.",
+        "purpose": "Demonstrates whether model history terms follow a known physiological trajectory rather than only the discrete hypnogram."
+      },
+      {
+        "figure": "Figure 2: Causal-style null controls",
+        "content": "Paired distributions of performance and source-margin prediction under intact order, stage-matched block shuffle, phase-randomized neighbors, future masking and past masking.",
+        "purpose": "Separates waveform/order dependence from stage persistence and generic smoothness."
+      },
+      {
+        "figure": "Figure 3: Physiology-to-attribution mixed model",
+        "content": "Coefficient forest plot with partial R2 for slow-wave, spindle, arousal, EMG/EOG and cycle-position predictors for past and future terms, with held-out subject confidence intervals.",
+        "purpose": "Makes the new journal contribution quantitative and auditable."
+      },
+      {
+        "figure": "Figure 4: Spindle and slow-oscillation coupling",
+        "content": "Event-triggered phase histograms and coupling strength for corrected, harmed and stable epochs, compared with phase-shuffled surrogates and stratified by transition direction.",
+        "purpose": "Tests a specific neurophysiological mechanism rather than reporting generic spectral correlations."
+      },
+      {
+        "figure": "Figure 5: Subject-generalization and scorer uncertainty",
+        "content": "Subject-level forest or raincloud plots for source-margin associations, with separate panels for agreement, disagreement and external-cohort replication.",
+        "purpose": "Shows whether the relation is reproducible and whether it depends on an arbitrary scorer label."
+      },
+      {
+        "figure": "Figure 6: Mechanistic schematic",
+        "content": "A recording timeline showing past and future scans, slow-wave/spindle/arousal events, source decomposition and the null perturbations used to test order and phase.",
+        "purpose": "Communicates the journal question without reusing the conference architecture figure."
+      }
+    ],
+    "caveats": [
+      "The present Linear-BIM operates on frozen embeddings and logits. Its source decomposition explains the residual head, not the raw EEG and not a biological generator.",
+      "The bidirectional future scan uses information that would be unavailable in causal online monitoring. Future and past terms should be interpreted as offline contextual associations unless a causal past-only model is separately trained.",
+      "Thirty-second scorer labels are noisy and partly defined by the same EEG events that will be used as predictors. Physiological analyses must avoid circularity through independent annotations, soft labels, continuous outcomes or stage-matched controls.",
+      "Sleep-EDF experiments in the current project have subject overlap and held-out checkpoint selection. They are useful for exploratory physiology but weaker for generalization than the clean ISRUC-S1 run.",
+      "Scalp EEG has limited spatial specificity. Claims about thalamocortical circuits, cortical sources, glymphatic flow or consciousness require independent modalities or carefully qualified language.",
+      "Spindle and slow-wave detectors are threshold- and montage-dependent. Report detector parameters, sensitivity analyses and quality exclusions.",
+      "Apnea, age, medication, sex, circadian phase and recording quality can alter spectral events and model margins. These covariates are unavailable or incomplete in some current files.",
+      "A journal extension must not promise a Q1 outcome. Journal quartiles vary by database and year, and the neuroscience fit depends on whether the paper demonstrates physiology rather than only a better classifier.",
+      "[uncertain] Exact availability, annotation completeness and access terms for an external cohort with synchronized spindle, arousal and scorer labels must be checked before committing to the replication arm.",
+      "[uncertain] The existing S1 cache's second-scorer coverage and per-epoch annotation quality have not yet been summarized for this proposal.",
+      "[uncertain] external cohort availability and annotation completeness",
+      "[uncertain] journal-specific similarity threshold and quartile classification",
+      "[uncertain] whether physiology-to-margin associations survive all proposed null controls"
+    ]
+  },
+  "uncertain": [
+    "caveats"
+  ]
+}

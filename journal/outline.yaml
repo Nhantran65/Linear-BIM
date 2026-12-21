@@ -1,0 +1,21 @@
+topic: journal
+execution:
+  items_per_agent: 1
+  batch_size: 5
+  output_dir: ./journal/results
+items:
+  - name: disagreement
+    category: multi-scorer neuroscience
+    description: Search web and read primary studies on scorer disagreement, soft hypnodensity and temporal sleep staging. Identify closest prior work and a falsifiable new question for Linear-BIM, including possible negative results.
+  - name: physiology
+    category: sleep neurophysiology
+    description: Search web and read primary studies on sleep transition microstructure, spindles, slow waves, arousals and continuous EEG sleep depth. Design a mechanistic validation with signal controls for Linear-BIM and identify novelty threats.
+  - name: cohorts
+    category: independent replication
+    description: Search official dataset pages and primary papers for accessible multi-scorer PSG cohorts, event labels, channel and access barriers. Recommend an independent replication beyond ISRUC-S1 with specific verified counts and limitations.
+  - name: venues
+    category: publication
+    description: Search journal and publisher sources for realistic neuroscience and sleep journals including SLEEP, Journal of Neuroscience, NeuroImage and alternatives. Verify category-specific Q1 year and system, scope and conference extension constraints with direct evidence. Separate unknowns.
+  - name: controls
+    category: computational novelty
+    description: Search primary web literature for interpretable temporal context in sleep staging, directional dependence, uncertainty, smoothing and faithfulness controls. Propose distinct quantitative formulations, serious baselines and falsification tests beyond the conference work.

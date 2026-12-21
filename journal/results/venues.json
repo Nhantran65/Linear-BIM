@@ -1,0 +1,111 @@
+{
+  "basic_info": {
+    "topic": "Journal targeting for a substantially extended Linear-BIM sleep-neuroscience paper. The current conference study is a lightweight bidirectional temporal residual head plus exact logit attribution for sleep-stage scoring. This review uses publisher pages for scope and author-policy claims and SCImago SJR quartiles as a transparent, reproducible ranking proxy.",
+    "findings": [
+      "SLEEP is the strongest field-native target. Its official author guidance describes a monthly peer-reviewed journal covering basic, translational and clinical sleep/circadian science, and explicitly accepts original articles. It warns that lack of novelty, incremental science, methodological problems, or shallow sleep measurement can trigger editorial rejection. Sources: https://academic.oup.com/sleep/pages/author-guidelines and https://academic.oup.com/sleep/pages/instructions_for_reviewers",
+      "The publisher scope for SLEEP is compatible with a paper that links model-derived temporal evidence to sleep physiology, but a pure architecture or benchmark paper would be a weak fit. A mechanistic analysis of transitions, arousals, stage ambiguity, scorer reliability, and electrophysiological signatures is needed.",
+      "SCImago lists SLEEP as Q1 in 2024 and 2025 across Behavioral Neuroscience, Clinical Psychology, Neurology (clinical), Neuropsychology and Physiological Psychology, and Physiology (medical), with 2025 SJR 1.671. Source: https://www.scimagojr.com/journalsearch.php?clean=0&q=19830&tip=sid",
+      "Journal of Neuroscience is a high-prestige broad neuroscience target. Its official scope is broad neuroscience of general interest, and its 2022 scope change explicitly added methodological advances that provide new ways to study neurobiological problems. Sources: https://hwmaint.jneurosci.org/misc/about.dtl and https://www.jneurosci.org/content/jneuro/42/4/531.full.pdf#page=1",
+      "SCImago lists Journal of Neuroscience as Q1 in Neuroscience (miscellaneous) in 2024 and 2025, with 2025 SJR 1.836. Source: https://www.scimagojr.com/journalsearch.php?clean=0&q=16764&tip=sid",
+      "Journal of Sleep Research is a realistic field journal. Wiley describes it as dedicated to basic and clinical sleep research, accepting original research and invited reviews across sleep and biological rhythms, with multidisciplinary and novel approaches. Source: https://onlinelibrary.wiley.com/journal/13652869?journalRedirectCheck=true",
+      "SCImago lists Journal of Sleep Research as Q1 in Behavioral Neuroscience, Cognitive Neuroscience, and Medicine (miscellaneous) in 2024 and 2025, with 2025 SJR 1.534. Source: https://www.scimagojr.com/journalsearch.php?clean=0&q=16005&tip=sid",
+      "NeuroImage is a plausible target only after adding a genuine neuroimaging-method or brain-function contribution. Its scope prioritizes advances in understanding brain function, organization and structure and publishes methods and models. EEG can be considered as a neuroimaging modality, but sleep-stage prediction alone does not meet that criterion. Source: https://www.scimagojr.com/journalsearch.php?clean=0&q=17495&tip=sid",
+      "SCImago lists NeuroImage as Q1 in Cognitive Neuroscience and Neurology in 2024 and 2025, with 2025 SJR 1.925. Source: https://www.scimagojr.com/journalsearch.php?clean=0&q=17495&tip=sid",
+      "Human Brain Mapping is a possible methods-oriented alternative if the paper is reframed around temporal organization of neural systems and EEG/MEG mapping. Its scope explicitly includes electroencephalography, technical advances, neural-system modeling, and theoretical articles. Source: https://www.scimagojr.com/journalsearch.php?clean=0&q=16101&tip=sid",
+      "SCImago lists Human Brain Mapping as Q1 in Anatomy in 2025 and describes scope categories including Neurology and Radiology, Nuclear Medicine and Imaging. Its relevant ranking category must be checked against the institution's required system. Source: https://www.scimagojr.com/journalsearch.php?clean=0&q=16101&tip=sid",
+      "Sleep Medicine is a clinically oriented fallback. Its scope covers human sleep, clinical neurophysiology, sleep technology and original research, and SCImago lists it as Q1 in Medicine (miscellaneous) in 2024 and 2025. Source: https://www.scimagojr.com/journalsearch.php?q=19834&tip=sid",
+      "Sleep Medicine Reviews is Q1 but is a review journal. SCImago describes narrative reviews, systematic reviews and editorials, not a normal original-data methods paper. It is suitable for a separate evidence-synthesis article, not the present journal extension. Source: https://www.scimagojr.com/journalsearch.php?q=19837&tip=sid"
+    ],
+    "sources": [
+      {
+        "title": "SLEEP author guidelines",
+        "year": "accessed 2026-12-21",
+        "url": "https://academic.oup.com/sleep/pages/author-guidelines",
+        "verified_claim": "Scope, original article format, novelty and editorial-screening criteria.",
+        "limitation": "Publisher page does not certify a particular institution's Q1 definition."
+      },
+      {
+        "title": "The Journal of Neuroscience about page",
+        "year": "accessed 2026-12-21",
+        "url": "https://hwmaint.jneurosci.org/misc/about.dtl",
+        "verified_claim": "Official journal and broad neuroscience scope.",
+        "limitation": "The visible page is primarily an about page rather than a complete current author guide."
+      },
+      {
+        "title": "JNeurosci change in scope",
+        "year": "2022",
+        "url": "https://www.jneurosci.org/content/jneuro/42/4/531.full.pdf#page=1",
+        "verified_claim": "Editorial board formalized a broader scope including methodological advances for neurobiological problems.",
+        "limitation": "A scope statement does not guarantee editorial interest in a specific submission."
+      },
+      {
+        "title": "Journal of Sleep Research Wiley page",
+        "year": "accessed 2026-12-21",
+        "url": "https://onlinelibrary.wiley.com/journal/13652869?journalRedirectCheck=true",
+        "verified_claim": "Basic and clinical sleep scope, original research, multidisciplinary novelty.",
+        "limitation": "The displayed metrics and acceptance rate can change."
+      },
+      {
+        "title": "SCImago Journal Rank pages",
+        "year": "2025 ranking displayed, accessed 2026-12-21",
+        "url": "https://www.scimagojr.com/",
+        "verified_claim": "Subject-category quartiles and SJR for the candidate journals.",
+        "limitation": "SCImago is Scopus-based and is not identical to Clarivate JCR, a national ministry list, or a university's Q1 rule."
+      },
+      {
+        "title": "Elsevier prior-publication guidance",
+        "year": "2021",
+        "url": "https://www.elsevier.com/connect/ive-seen-this-somewhere-before-what-counts-as-prior-publication",
+        "verified_claim": "A conference extension should contain additional experiments, data or discussion and be evaluated for whether the new work is sufficiently developed.",
+        "limitation": "General publisher guidance; the target journal's guide controls."
+      },
+      {
+        "title": "JNeurosci policy on prepublication",
+        "year": "accessed 2026-12-21",
+        "url": "https://hwmaint.jneurosci.org/misc/ifa_policies.dtl",
+        "verified_claim": "Previously published manuscripts are generally not considered, with exceptions for abstracts, theses, posters and commentary preprints; authors must retain rights.",
+        "limitation": "The page does not state a numerical overlap threshold."
+      },
+      {
+        "title": "SLEEP author guidance on related work",
+        "year": "accessed 2026-12-21",
+        "url": "https://academic.oup.com/SLEEP/pages/author-guidelines",
+        "verified_claim": "Authors must disclose related manuscripts, reports and similar or subset-data work and explain how the submission differs.",
+        "limitation": "No public 30% similarity cutoff is specified."
+      }
+    ],
+    "novelty": "The journal extension should be framed as a neuroscience study of how sleep-stage context is represented, when it helps or harms, and whether the model's temporal evidence corresponds to physiological transition signatures. The conference contribution is a compact head and exact algebraic attribution. A journal contribution must add a new scientific question, new populations or modalities, new preregistered tests, and mechanistic validation. Reusing the same datasets, table values and central claim with more prose would be an incremental extension and could fail SLEEP's own novelty screen.",
+    "plan": [
+      "Primary target: SLEEP, if the authors can add physiological validation, scorer-uncertainty analysis and an independent cohort. The paper should lead with sleep/circadian neuroscience, not parameter efficiency.",
+      "Second target: Journal of Sleep Research, especially if the manuscript emphasizes transition microstructure, basic/clinical sleep interpretation and robust replication. It is likely a more natural fit for a model-plus-sleep-science paper than a general neuroscience journal.",
+      "Ambitious target: Journal of Neuroscience. To be credible, add an explicit neurobiological hypothesis, raw-signal biomarkers, multi-scorer uncertainty, rigorous cross-subject and cross-dataset tests, and a methodological result that generalizes beyond sleep staging. Submit a presubmission inquiry with the conference paper and a difference statement.",
+      "Conditional target: NeuroImage or Human Brain Mapping only if the work includes EEG/MEG representational analyses that advance understanding of brain function, not only classifier performance. Human Brain Mapping is more compatible with EEG and neural-system modeling; NeuroImage has a higher brain-function novelty bar.",
+      "Do not target Sleep Medicine Reviews for this original experiment. Consider it only for a distinct systematic review or meta-analysis on interpretable temporal sleep staging.",
+      "Create a disclosure table mapping every conference figure, table, equation, dataset and result to the journal manuscript. Label reused material, changed material and genuinely new material. There is no universal 30% rule in the sources, so use 30% as an internal conservative ceiling for text and quantify overlap in figures, tables and analyses separately.",
+      "Before submission, send the editor the conference PDF, journal manuscript and a concise novelty letter. Cite the conference paper if formally published, disclose the relationship, and obtain permission for reused figures. The JNeurosci policy and SLEEP guidance require attention to related work and rights."
+    ],
+    "figures": [
+      "Figure 1: a preregistered causal-style diagram separating local, past, future, bias and raw physiological covariates, with train/validation/test boundaries.",
+      "Figure 2: cross-dataset forest plot of temporal-context gain, subject-cluster confidence intervals, and fixed-checkpoint sensitivity, with no cherry-picked best checkpoint.",
+      "Figure 3: scorer disagreement or hypnodensity panel. Compare hard-stage labels with soft label distributions and show whether BIM context follows consensus uncertainty or merely majority-label transitions.",
+      "Figure 4: transition physiology. Plot spindle density, slow-wave/delta power, arousal markers, heart-rate or EOG/EMG features around model-corrected, model-harmed and stable epochs, with lead/lag windows.",
+      "Figure 5: held-out site and channel ablations. Show transfer from full multimodal input to EEG-only, EOG-only and EMG-only settings, with uncertainty intervals.",
+      "Figure 6: faithfulness and falsification. Compare exact source attribution, occlusion, temporal shuffle, phase-randomized signals, label-shuffle controls and a retrained past-only model. Include negative findings."
+    ],
+    "caveats": [
+      "Q1 is not a universal label. The evidence here uses SCImago 2024/2025 subject categories. Clarivate JCR 2025, Scopus/SCImago, and local ministry lists may disagree.",
+      "The current Linear-BIM experiments are primarily benchmark and attribution studies. They do not establish that the model's past/future terms represent a physiological mechanism.",
+      "The conference PDF and its supporting repository may be considered related prior work even when an abstract or preprint is exempt from prior-publication rules. A 30% textual threshold cannot by itself establish ethical novelty.",
+      "The SLEEP guidance explicitly discourages incomplete cohorts and pilot data. An extension should use complete, pre-specified cohorts and report negative controls.",
+      "Ranking pages are dynamic. Verify the exact JCR/Scopus year and category required by the target institution immediately before submission.",
+      "[uncertain] Whether the institution's official Q1 requirement uses JCR, SCImago, Scopus CiteScore, or a national list",
+      "[uncertain] Whether a specific target editor would regard the proposed journal manuscript as sufficiently distinct from the ICASSP paper",
+      "[uncertain] Current APC, word limits, article type limits and special-issue policies for each journal",
+      "[uncertain] Whether the 2026 or 2027 ranking will remain Q1 after the next database update",
+      "[uncertain] Exact text, figure and data overlap percentages before a final manuscript and similarity check are available"
+    ]
+  },
+  "uncertain": [
+    "caveats"
+  ]
+}

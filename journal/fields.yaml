@@ -1,0 +1,17 @@
+fields:
+  basic_info:
+    - name: topic
+      description: Topic and scope. Use papers/12_paper.md for context. Research online without uploading local content.
+    - name: findings
+      description: Specific evidence with inline URL or source ID, primary sources preferred.
+    - name: sources
+      description: List of title, year, full URL, verified claim and limitation. Do not invent citations.
+    - name: novelty
+      description: What already exists and what could be a new journal contribution or fit.
+    - name: plan
+      description: Concrete research or journal selection plan, controls, feasibility and rejection criteria.
+    - name: figures
+      description: Figure or table suggestions.
+    - name: caveats
+      description: Limits and unresolved uncertainties.
+uncertain: []

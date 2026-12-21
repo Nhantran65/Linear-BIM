@@ -1,0 +1,220 @@
+{
+  "basic_info": {
+    "topic": "Journal extension of Linear-BIM for neuroscience: causal, uncertainty-aware and physiologically grounded analysis of temporal evidence in sleep-stage scoring",
+    "findings": [
+      {
+        "finding": "Temporal context is already a central design axis in sleep staging. SleepContextNet explicitly combines short- and long-term context and reports a forward-context mode for real-time monitoring, while the accessible multimodal classifier reports separate bidirectional, past-only and current-epoch conditions. A journal paper should therefore test the direction and function of context rather than present another bidirectional accuracy gain.",
+        "source": "https://www.sciencedirect.com/science/article/pii/S0169260722001882 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC10017438/"
+      },
+      {
+        "finding": "A transition-aware sleep-staging model can use an auxiliary transition-detection task, and a recent lightweight model uses a training-only first-order transition matrix multiplied by the previous posterior. These are serious baselines for Linear-BIM because they separate a learned signal memory from an explicit stage-transition prior.",
+        "source": "https://arxiv.org/abs/2203.12590 ; https://www.mdpi.com/2076-3425/15/8/789"
+      },
+      {
+        "finding": "Sleep hypnodensity work treats an epoch as a distribution over stages and shows that categorical scoring hides inter-scorer ambiguity. The journal extension should evaluate whether temporal corrections improve agreement with a soft multi-rater target and calibration, rather than only agreement with one hard scorer.",
+        "source": "https://www.nature.com/articles/s41467-018-07229-3 ; https://academic.oup.com/sleep/article/46/2/zsac154/6628222"
+      },
+      {
+        "finding": "Attribution completeness alone is insufficient evidence of a faithful explanation. Yeh et al. formalize infidelity as the mismatch between the attribution-weighted perturbation and the model-output change, and sensitivity as explanation instability under small perturbations. Integrated Gradients provides sensitivity and implementation-invariance axioms that can be adapted as external checks for grouped temporal explanations.",
+        "source": "https://papers.nips.cc/paper/9278-on-the-infidelity-and-sensitivity-of-explanations.pdf ; https://proceedings.mlr.press/v70/sundararajan17a.html"
+      },
+      {
+        "finding": "The key non-overlapping journal claim should be that Linear-BIM is an auditable temporal evidence model under causal and label-uncertainty tests. The conference work established an exact residual decomposition and selected-checkpoint sleep-staging gains. It did not establish online validity, agreement with multiple scorers, physiological anchoring, perturbation faithfulness, or cross-dataset directionality under a predeclared causal protocol.",
+        "source": "Local baseline: papers/12_paper.md, papers/09_methods.md, artifacts/frozen/sleep_ulw_isruc_s1/reports/isruc-s1-clean-2026-08-30/bim-explain/report.json"
+      }
+    ],
+    "sources": [
+      {
+        "title": "SleepContextNet: A temporal context network for automatic sleep staging based single-channel EEG",
+        "year": 2022,
+        "url": "https://www.sciencedirect.com/science/article/pii/S0169260722001882",
+        "verified_claim": "The model combines short- and long-term temporal context and reports a forward temporal context mode.",
+        "limitation": "The publisher page was not fully accessible during this search; details should be checked against the final article PDF before citation."
+      },
+      {
+        "title": "An accessible and versatile deep learning-based sleep stage classifier",
+        "year": 2023,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10017438/",
+        "verified_claim": "The study compares bidirectional inference with past-context and current-epoch conditions and reports context as important for sleep-stage inference.",
+        "limitation": "The web page was protected by a browser challenge in this search. Use the article's XML/PDF for exact table values."
+      },
+      {
+        "title": "TransSleep: Transitioning-aware Attention-based Deep Neural Network for Sleep Staging",
+        "year": 2022,
+        "url": "https://arxiv.org/abs/2203.12590",
+        "verified_claim": "The architecture includes an auxiliary stage-confusion task and a stage-transition detection task.",
+        "limitation": "The arXiv record is a preprint entry. Verify the final IEEE bibliographic metadata and version."
+      },
+      {
+        "title": "A Lightweight Neural Network Based on Memory and Transition Probability for Accurate Real-Time Sleep Stage Classification",
+        "year": 2025,
+        "url": "https://www.mdpi.com/2076-3425/15/8/789",
+        "verified_claim": "The paper estimates a training-only transition matrix, forms p(t-1)T, and compares memory and no-memory models in a subject-isolated protocol.",
+        "limitation": "The method is a recent comparison point and may not be in the target journal's final indexing year."
+      },
+      {
+        "title": "Neural network analysis of sleep stages enables efficient diagnosis of narcolepsy",
+        "year": 2018,
+        "url": "https://www.nature.com/articles/s41467-018-07229-3",
+        "verified_claim": "The study uses neural networks to produce hypnodensity distributions and applies them to sleep-stage and narcolepsy analysis.",
+        "limitation": "The target extension should not imply that sleep-stage attribution diagnoses narcolepsy without an independent clinical endpoint."
+      },
+      {
+        "title": "Scoring sleep with artificial intelligence enables quantification of sleep stage ambiguity: hypnodensity based on multiple expert scorers and auto-scoring",
+        "year": 2023,
+        "url": "https://academic.oup.com/sleep/article/46/2/zsac154/6628222",
+        "verified_claim": "Hypnodensity retains stage probabilities and represents ambiguity that is lost by a single hierarchical majority label.",
+        "limitation": "Exact cohort and scorer counts should be taken from the published paper rather than inferred from a search snippet."
+      },
+      {
+        "title": "On the (In)fidelity and Sensitivity of Explanations",
+        "year": 2019,
+        "url": "https://papers.nips.cc/paper/9278-on-the-infidelity-and-sensitivity-of-explanations.pdf",
+        "verified_claim": "Infidelity compares attribution-weighted perturbations with output perturbations, and sensitivity measures explanation change under small input perturbations.",
+        "limitation": "The metrics require a perturbation distribution. Temporal perturbations must preserve recording structure and should be declared before analysis."
+      },
+      {
+        "title": "Axiomatic Attribution for Deep Networks",
+        "year": 2017,
+        "url": "https://proceedings.mlr.press/v70/sundararajan17a.html",
+        "verified_claim": "The paper motivates sensitivity and implementation invariance and introduces Integrated Gradients.",
+        "limitation": "The axioms do not by themselves establish physiological validity or causal responsibility."
+      }
+    ],
+    "novelty": {
+      "recommended_journal_question": "When a frozen EEG/EOG/EMG classifier changes a sleep-stage decision using temporal context, does the inferred evidence remain faithful under future blocking, context permutation, multi-rater targets and physiologically matched perturbations?",
+      "recommended_title": "Causal and uncertainty-aware auditing of bidirectional temporal evidence in automatic sleep staging",
+      "core_contribution": "Extend the exact BIM-Explain residual accounting into a preregistered audit with directional causal controls, soft-label calibration and raw-signal/embedding faithfulness checks. The primary result is an evidence map with a possible null outcome, not another leaderboard number.",
+      "overlap_budget": {
+        "target": "Keep the journal manuscript below 30% textual and scientific overlap with the conference manuscript.",
+        "retain_from_conference": "Only the minimum method definition needed to reproduce the frozen head, with a concise citation to the conference paper.",
+        "new_material": "Use a new question, new hypotheses, new statistical endpoints, new figures, new multi-rater/physiological analyses, a causal past-only arm and independent replication. Do not reuse the conference example epoch as the main result.",
+        "audit_method": "Run a text similarity check after drafting and produce a table mapping every reused equation, figure, table and result. The scientific overlap percentage is [uncertain] because publisher-specific similarity software and the final manuscript are not available."
+      }
+    },
+    "plan": {
+      "priority": "P0: implement the causal and faithfulness audit on existing frozen S1 data. P1: add scorer-disagreement/soft-label analysis. P2: add independent cohort or raw-physiology validation.",
+      "hypotheses": [
+        "H1: A past-only Linear-BIM retains a non-trivial fraction of the bidirectional gain, but future-inclusive gains are larger near transitions. The confirmatory endpoint is paired subject-level ACC and macro-F1 on a locked S1 outer test.",
+        "H2: Future-context importance is localized around stage boundaries and decays with lag. The confirmatory endpoint is a predeclared past-versus-future margin asymmetry with subject and recording bootstrap intervals.",
+        "H3: Context improves soft-label likelihood and Brier score for ambiguous epochs only if it models scorer-consistent uncertainty rather than merely enforcing a hard transition prior. A null or worsening result is scientifically informative.",
+        "H4: BIM-Explain source shares predict black-box grouped deletion effects better than random source groups and coordinate magnitude alone. The confirmatory endpoint is grouped deletion infidelity and rank correlation, with all perturbation families fixed before looking at results.",
+        "H5: Any physiology claim must survive channel-specific and spectral controls. A context association that disappears after matching delta/sigma power, EOG, EMG and artifact burden should be reported as a confounded model cue."
+      ],
+      "experiments": [
+        {
+          "name": "Directional and online ablation",
+          "implementation": "Train current-only, past-only, future-only and bidirectional heads from the same frozen parent with the same update budget. Evaluate in subject-disjoint S1 folds. For the online arm, future features are unavailable at inference and no future labels or checkpoint information are read.",
+          "controls": "Use a first-order transition-matrix baseline, a bidirectional GRU matched by parameter count, and a temporal convolution/causal dilated baseline if available. Report all checkpoints under a locked selection rule and include final-update sensitivity.",
+          "falsification": "The directional hypothesis is unsupported if past-only equals bidirectional across transition windows, if future-blocking does not change margins, or if gains vanish under a fixed final checkpoint."
+        },
+        {
+          "name": "Context permutation and counterfactual transplantation",
+          "implementation": "For each test epoch, keep the current embedding fixed and replace the past, future or both context streams by circularly shifted blocks from the same recording, phase-matched stable blocks, and a different subject with the same current-stage propensity score. Preserve block length and marginal feature distributions.",
+          "controls": "Compare against independent random permutations, time reversal, a same-stage context donor and a Gaussian/zero context. Use at least 1,000 fixed permutations per subject only for a null distribution, with no permutation chosen for a favorable result.",
+          "falsification": "If context source shares remain high after all context is permuted or transplanted, the explanation is likely exploiting current-coordinate overlap or an attribution artifact."
+        },
+        {
+          "name": "Temporal impulse response",
+          "implementation": "For each current epoch, replace one adjacent embedding at lag j by a matched stage prototype or by the recording's conditional mean while holding all other embeddings fixed. Sweep j from -20 to +20 epochs and fit a hierarchical decay curve to margin change. Report signed past/future impulse responses by stage transition and by correction/harm.",
+          "controls": "Use a learned exponential, a nonparametric lag spline and the fixed BIM e-folding constants. Match donor epochs by stage, current confidence, subject and local spectral features.",
+          "falsification": "A claimed memory timescale is rejected when it cannot predict held-out lag-response curves, differs only because of donor choice, or is not reproducible across folds and datasets."
+        },
+        {
+          "name": "Soft labels, calibration and abstention",
+          "implementation": "Where scorer-2 labels are available, define a two-scorer empirical target. For a new multi-rater set, use the normalized scorer distribution as the target. Compare parent, current-only, BIM and transition-matrix baselines using multiclass Brier score, log loss, expected calibration error, classwise calibration, entropy error and selective risk at coverage 50–100%.",
+          "controls": "Calibrate each model on training/validation subjects only with temperature scaling or Dirichlet calibration. Use subject-cluster bootstrap and report hard-label ACC separately.",
+          "falsification": "The uncertainty claim is unsupported if BIM improves hard-label ACC but worsens soft-label NLL/Brier, is overconfident on high-disagreement epochs, or gains only after test-set calibration."
+        },
+        {
+          "name": "Faithfulness and sanity checks",
+          "implementation": "Evaluate exact source decomposition, black-box grouped occlusion, insertion/deletion curves, Yeh-style infidelity, explanation sensitivity under small embedding noise and rank correlation between source shares and output changes. Randomize readout weights, poles, labels and recording order as sanity checks.",
+          "controls": "Use raw signal windows and cached embeddings as separate perturbation spaces. For raw signals use blockwise, phase-randomized and physiologically plausible noise perturbations. Report whether source groups predict output changes beyond a current-only magnitude baseline.",
+          "falsification": "Completeness without predictive grouped-deletion fidelity, or explanations that survive label/readout randomization, is a failure of the interpretation claim."
+        },
+        {
+          "name": "Physiology-linked validation",
+          "implementation": "Extract delta, theta, alpha and sigma power, spindle and K-complex proxies, EOG slow-eye-movement features, chin-EMG tone and artifact quality from the raw epochs. Test whether lag-specific context shares predict transition proximity after matching current-stage posterior and these features.",
+          "controls": "Use channel-drop models (EEG-only, EOG-only, EMG-only), spectral-matched donor epochs, artifact-stratified analyses and a blinded stage-transition annotation. Treat sleep-stage labels as observational and avoid causal physiological language.",
+          "falsification": "If context attribution is explained by a single artifact channel or by class-frequency and duration priors after matching, call the result a model cue rather than a neurophysiological finding."
+        },
+        {
+          "name": "Independent replication and domain shift",
+          "implementation": "Lock the analysis and evaluate on an unseen cohort with subject-independent splits, preferably with multiple scorers and at least EEG/EOG/EMG channels. Report per-subject effects, calibration and the full directional audit.",
+          "controls": "Do not tune the head, temperature, lag window or donor matching on the replication set. Include channel-removal and sampling-rate harmonization controls.",
+          "falsification": "A result that appears only on Sleep-EDF/ISRUC or only under held-out checkpoint selection is a dataset/protocol effect and should not support a neuroscience claim."
+        }
+      ],
+      "statistical_design": {
+        "unit": "Subject is the primary inferential unit. Recording is a secondary cluster. Epoch-level intervals are descriptive only.",
+        "primary_endpoint": "Paired subject-level difference in calibrated Brier score and hard-label ACC between bidirectional BIM and past-only BIM on locked outer-test subjects.",
+        "secondary_endpoints": "Past-future margin asymmetry, transition-window effect, grouped deletion infidelity, explanation sensitivity, soft-label NLL, macro-F1, N1 F1, ECE and selective risk.",
+        "resampling": "Stratified subject bootstrap with a predeclared seed and at least 10,000 draws. Do not treat ten folds as ten independent samples.",
+        "multiplicity": "Declare one primary hypothesis and control the remaining confirmatory family with Holm or Benjamini-Hochberg. Exploratory lag curves and class-specific plots must be labeled exploratory.",
+        "missingness": "Report scorer availability, excluded subjects, missing channels and failed perturbations. Never impute an unavailable second scorer as agreement."
+      },
+      "figures": [
+        {
+          "figure": "Figure 1: Study design and causal information flow",
+          "panels": "A frozen backbone and four heads; B past-only, future-only and bidirectional information paths; C locked test and permutation audit; D soft-label/calibration endpoints.",
+          "purpose": "Make the journal question visibly different from the conference architecture figure."
+        },
+        {
+          "figure": "Figure 2: Temporal impulse-response atlas",
+          "panels": "Signed margin change by lag (-20 to +20 epochs), stage transition, correction/harm, and model direction, with subject bootstrap bands.",
+          "purpose": "Test whether the learned e-folding times describe generalizable evidence rather than only fitted parameters."
+        },
+        {
+          "figure": "Figure 3: Causal context ablation",
+          "panels": "Accuracy, Brier and NLL for current, past-only, future-only, bidirectional, transition-prior and GRU baselines; separate transition and stable epochs.",
+          "purpose": "Expose whether future context drives the conference gain and whether it improves uncertainty."
+        },
+        {
+          "figure": "Figure 4: Faithfulness audit",
+          "panels": "Deletion/insertion curves, infidelity versus sensitivity, source-share versus black-box output change, and randomization sanity checks.",
+          "purpose": "Prevent exact algebraic completeness from being mistaken for empirical faithfulness."
+        },
+        {
+          "figure": "Figure 5: Hypnodensity and physiological controls",
+          "panels": "Multi-rater stage distributions, calibration curves, entropy versus context share, channel-drop effects and matched spectral-feature analyses.",
+          "purpose": "Connect the model audit to neuroscience while displaying uncertainty and confounding checks."
+        },
+        {
+          "table": "Table 1: Locked cohorts, scorer availability, channels, split rule and label target.",
+          "table2": "Table 2: Primary and secondary endpoints with effect sizes and subject-cluster confidence intervals.",
+          "table3": "Table 3: Overlap audit mapping conference content to new journal analyses, figures and data."
+        }
+      ],
+      "implementation_priorities": [
+        "First implement past-only and future-only heads and context-permutation tests on the existing S1 frozen cache. This is feasible without raw-data preprocessing changes.",
+        "Next export scorer-2 availability and agreement stratifications already present in the S1 cache, but verify exact counts before interpreting them.",
+        "Then add raw-signal feature extraction and black-box perturbations. Store perturbation seeds, donor IDs and masks for complete auditability.",
+        "Only after the primary analysis is locked, choose an independent multi-rater cohort and write a preregistered analysis plan."
+      ]
+    },
+    "figures": [
+      "A causal diagram with current, past and future information paths, explicitly marking which paths are unavailable to an online scorer.",
+      "A lag-response heatmap showing how replacing one context epoch changes class margins, with transition boundaries aligned at lag zero.",
+      "A calibration and hypnodensity panel showing whether context improves the distributional target, not only the modal label.",
+      "A faithfulness dashboard with exact completeness, grouped black-box deletion, infidelity, sensitivity and randomization controls.",
+      "A physiological control figure linking lag-specific source shares to spectral and channel features after matching and stratification."
+    ],
+    "caveats": [
+      "The proposed causal language is about model information flow and counterfactual predictions, not causal effects of sleep physiology.",
+      "A bidirectional model necessarily uses future epochs and is unsuitable for online monitoring without a separate past-only arm.",
+      "The existing S1 cache contains scorer-2 availability and agreement fields, but exact usable multi-rater counts and label timing need a fresh audit before publication.",
+      "Attribution source shares depend on the chosen parameterization because memory and innovation coordinates overlap in their current-epoch content.",
+      "A soft-label analysis requires multiple independent scorers or a validated probabilistic annotation target. A single scorer cannot establish hypnodensity validity.",
+      "The proposed physiological features and independent cohort availability are [uncertain] until raw signal access, ethics approvals and channel harmonization are confirmed.",
+      "Q1 status is category-, database- and year-dependent. Venue ranking should be verified separately with the target institution's accepted list and the journal's current scope.",
+      "The 30% overlap target cannot be guaranteed by design alone. It requires a final text, figure and scientific-content similarity audit against the submitted conference version.",
+      "[uncertain] publisher-specific similarity score for the final journal manuscript",
+      "[uncertain] availability and ethics status of an independent multi-rater cohort",
+      "[uncertain] exact final bibliographic metadata for preprint-linked studies",
+      "[uncertain] database- and year-specific Q1 classification for any target journal"
+    ]
+  },
+  "uncertain": [
+    "caveats"
+  ]
+}

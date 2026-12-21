@@ -1,0 +1,26 @@
+{
+  "commit": "1e4c142d84634b60898845243b01b81d7eb4acec",
+  "dodh": {
+    "records_any": 25,
+    "records_all": 25,
+    "epoch_positions": 25440,
+    "by_valid_raters": {
+      "1": 29,
+      "2": 120,
+      "3": 55,
+      "4": 340,
+      "5": 24896
+    }
+  },
+  "dodo": {
+    "records_any": 55,
+    "records_all": 55,
+    "epoch_positions": 60471,
+    "by_valid_raters": {
+      "2": 2137,
+      "3": 4080,
+      "4": 1139,
+      "5": 53115
+    }
+  }
+}
